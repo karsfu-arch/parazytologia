@@ -219,3 +219,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:385px){.art{right:-100px;width:285px}.heroCopy{padding:20px 13px}.hero p{font-size:11px}.group{padding:11px}.cardText b{font-size:14px}.link{font-size:11px}.navrow{flex-wrap:wrap}.flag svg{display:none}.tabs button{font-size:13px}.line h2{font-size:18px}.amount{gap:4px}.amount button{font-size:13px}.quizTop{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media(min-width:511px) and (max-width:670px){.hero .art{width:360px;right:-60px;top:-3%;height:auto;mask-image:linear-gradient(to right,transparent 15%,black 50%)}}
+@media(max-width:510px){.hero .art{mask-image:linear-gradient(to top,transparent,black 12%),linear-gradient(to right,transparent 20%,black 46%);mask-composite:intersect}}
+html{scroll-padding-bottom:90px}

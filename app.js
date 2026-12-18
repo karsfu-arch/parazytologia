@@ -65,7 +65,7 @@ function about(){
  <div class="note"><b>Skąd pochodzą pytania?</b><p>34 opracowano ze zdjęć sprawdzianów, 31 z archiwalnych arkuszy. Zmieniono brzmienie i warianty, usunięto powtórki oraz doprecyzowano niejednoznaczne pytania. Pozostałe 112 zadań tekstowych i 13 schematów to ćwiczenia autorskie.</p></div>
  ${groups.map((n,i)=>`<details><summary>${n} · ${total(i)}</summary><p>${Object.values(taxa).filter(t=>t.g===i).map(t=>t.name).join(' · ')}</p></details>`).join('')}
  <h3>Materiały do powtórki</h3><p>Numery stron odnoszą się do plików PDF z zajęć. W pytaniach zachowano nazwy używane na ćwiczeniach. Zestawienia uzupełniają <a href="https://www.cdc.gov/dpdx/" target="_blank" rel="noopener">CDC DPDx</a>, <a href="https://www.who.int/publications/i/item/9789240110472" target="_blank" rel="noopener">WHO</a> i <a href="${special.canis}" target="_blank" rel="noopener">ESCCAP</a>. Rysunki są uproszczone, bez skali.</p>
- <p>To pomoc do nauki, nie oficjalny klucz ani zalecenia dla pacjentów. W próbnym kolokwium obowiązuje jedna odpowiedź i 1 punkt za poprawne rozwiązanie. Opcjonalny limit to minuta na pytanie w całym teście.</p><h3>Zapis na tym urządzeniu</h3><p>Wyniki i zakładki są w pamięci tej przeglądarki. Powrót do menu zachowuje sesję. Zegar kolokwium biegnie również poza kartą.</p><p>Skróty w trakcie sesji – 1–4 wybierają wariant, Enter zatwierdza lub przechodzi dalej, S zapisuje pytanie.</p>`,true)
+ <p>To pomoc do nauki, nie oficjalny klucz ani zalecenia dla pacjentów. W próbnym kolokwium obowiązuje jedna odpowiedź i 1 punkt za poprawne rozwiązanie. Opcjonalny limit to minuta na pytanie w całym teście.</p><h3>Zapis na tym urządzeniu</h3><p>Wyniki i zakładki są w pamięci tej przeglądarki. Powrót do menu zachowuje sesję. Zegar kolokwium biegnie również poza kartą. Podgląd pytań w bazie nie zmienia statystyk.</p><p>Skróty w trakcie sesji – 1–4 wybierają wariant, Enter zatwierdza lub przechodzi dalej, S zapisuje pytanie.</p>`,true)
 }
 const select=(key,values,v,attr='')=>`<select data-key="${key}" ${attr}>${values.map(([id,l])=>`<option value="${id}" ${String(id)===String(v)?'selected':''}>${l}</option>`).join('')}</select>`
 const toggle=(label,act,on,cl='')=>button(label,act,cl+(on?' selected':''),'aria-pressed="'+on+'"')
@@ -108,9 +108,10 @@ function poolStart(pool,mode='learn',amount=0,timed=false){
 function sources(q){
  const codes=[...new Set(q.k.flatMap(k=>taxa[k].p.split('/')))]
  const links=[...new Set(q.k.map(k=>taxa[k].u).filter(u=>u!=='-'))].map(u=>[url(u),u==='canis'?'ESCCAP':'CDC · '+taxa[q.k.find(k=>taxa[k].u===u)].name])
+ if(q.k.includes('to')&&!q.k.includes('ts'))links.push([url('taeniasis'),'CDC · tenioza'])
  if(q.id==='Z2.9')links.unshift(['https://www.who.int/publications/i/item/9789240110472','WHO · bąblowica'])
  if(q.id==='A3856.44')for(let u of ['taeniasis','dipylidium'])links.push(['https://www.cdc.gov/'+u+'/hcp/clinical-care/index.html','CDC · leczenie '+(u==='taeniasis'?'teniozy':'dipylidiozy')])
- if(q.id==='P6')links.push(['https://www.cdc.gov/fasciola/hcp/clinical-care/index.html','CDC · leczenie fasciolozy'])
+ if(q.id==='P6')links.push(['https://www.cdc.gov/liver-flukes/hcp/clinical-overview-fasciola/index.html','CDC · leczenie fasciolozy'])
  const from=q.id[0]==='Z'?'Zdjęcie '+q.id.slice(1).replace('.',' · zadanie '):q.id[0]==='A'?'Archiwum '+q.id.slice(1).replace('.',' · zadanie '):q.fig?'Schemat autorski':'Ćwiczenie do prezentacji'
  return `<details class="refs"><summary>Materiały do powtórki</summary><p>${from}</p>${codes.map(v=>{let [d,p]=v.split('.');return '<div>'+docs[d]+' · s. '+p+'</div>'}).join('')}${links.map(([href,t])=>`<a href="${href}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</details>`
 }
